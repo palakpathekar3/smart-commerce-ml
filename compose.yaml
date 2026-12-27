@@ -1,0 +1,13 @@
+services:
+  api:
+    build: .
+    container_name: smart-commerce-ml-api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data:ro
+      - ./models:/app/models:ro
+      - ./.cache/huggingface:/root/.cache/huggingface
+    environment:
+      HF_HOME: /root/.cache/huggingface
+    restart: unless-stopped

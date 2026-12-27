@@ -1,0 +1,26 @@
+{
+    "model": "Item-Based Collaborative Filtering",
+    "split": "Global chronological 80/20 date split",
+    "cutoff_date": "2011-09-30",
+    "training_transactions": 262254,
+    "test_transactions": 130438,
+    "customers_with_recommendations": 1760,
+    "customers_without_recommendations": 0,
+    "metrics": {
+        "@5": {
+            "precision": 0.08568,
+            "recall": 0.02694,
+            "ndcg": 0.09295
+        },
+        "@10": {
+            "precision": 0.07295,
+            "recall": 0.04469,
+            "ndcg": 0.087
+        },
+        "@20": {
+            "precision": 0.06233,
+            "recall": 0.06968,
+            "ndcg": 0.08623
+        }
+    }
+}

@@ -1,0 +1,16 @@
+{
+    "original_rows": 541909,
+    "duplicate_rows_removed": 5268,
+    "cancellation_rows": 9251,
+    "return_rows": 1336,
+    "invalid_missing_rows": 0,
+    "invalid_numeric_rows": 1176,
+    "clean_sales_rows": 524878,
+    "customer_identified_rows": 392692,
+    "missing_customer_rows": 132186,
+    "unique_products": 3922,
+    "unique_customers": 4338,
+    "total_revenue": 10642110.8,
+    "date_min": "2010-12-01 08:26:00",
+    "date_max": "2011-12-09 12:50:00"
+}

@@ -1,0 +1,28 @@
+{
+    "rows": 524878,
+    "columns": 9,
+    "unique_invoices": 19962,
+    "unique_products": 3922,
+    "unique_customers": 4338,
+    "date_min": "2010-12-01 08:26:00",
+    "date_max": "2011-12-09 12:50:00",
+    "total_quantity": 5572420,
+    "total_revenue": 10642110.8,
+    "average_unit_price": 3.92,
+    "missing_values": {
+        "InvoiceNo": 0,
+        "StockCode": 0,
+        "Description": 0,
+        "Quantity": 0,
+        "InvoiceDate": 0,
+        "UnitPrice": 0,
+        "CustomerID": 132186,
+        "Country": 0,
+        "Revenue": 0
+    },
+    "customer_metrics": {
+        "average_orders_per_customer": 4.27,
+        "average_customer_spend": 2048.69,
+        "median_customer_spend": 668.57
+    }
+}

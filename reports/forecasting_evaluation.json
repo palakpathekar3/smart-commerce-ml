@@ -1,0 +1,49 @@
+{
+    "task": "One-day-ahead product demand prediction",
+    "split": "Chronological 80/20 date split",
+    "cutoff_date": "2011-10-01",
+    "training_rows": 5520,
+    "testing_rows": 1400,
+    "best_model_by_mae": "Random Forest",
+    "results": [
+        {
+            "model": "Linear Regression",
+            "MAE": 84.7284,
+            "RMSE": 237.8459,
+            "R2": -0.0539
+        },
+        {
+            "model": "Random Forest",
+            "MAE": 82.8118,
+            "RMSE": 218.7647,
+            "R2": 0.1084
+        },
+        {
+            "model": "XGBoost",
+            "MAE": 83.9216,
+            "RMSE": 223.5895,
+            "R2": 0.0686
+        }
+    ],
+    "baseline_comparison": [
+        {
+            "model": "Lag-1 Baseline",
+            "MAE": 112.8657,
+            "RMSE": 309.9163,
+            "R2": -0.7894
+        },
+        {
+            "model": "Lag-7 Baseline",
+            "MAE": 98.9536,
+            "RMSE": 286.3176,
+            "R2": -0.5273
+        },
+        {
+            "model": "Random Forest",
+            "MAE": 82.8118,
+            "RMSE": 218.7647,
+            "R2": 0.1084
+        }
+    ],
+    "random_forest_beats_best_baseline": true
+}

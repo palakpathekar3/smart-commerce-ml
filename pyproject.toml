@@ -1,0 +1,44 @@
+[project]
+name = "smart-commerce-ml"
+version = "0.1.0"
+description = "End-to-end machine learning platform for smart commerce"
+readme = "README.md"
+authors = [
+    { name = "Palak Pathekar", email = "palakpathekar3@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.168.5",
+    "joblib>=1.6.0",
+    "numpy>=2.5.5",
+    "pandas>=3.1.2",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.4",
+    "python-dotenv>=1.2.5",
+    "scikit-learn>=1.10.0",
+    "scipy>=1.18.1",
+    "sentence-transformers>=6.3.0",
+    "uvicorn[standard]>=0.58.0",
+    "xgboost>=3.5.0",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "jupyterlab>=4.7.0",
+    "matplotlib>=3.11.2",
+    "openpyxl>=3.1.5",
+    "pytest>=9.2.0",
+    "seaborn>=0.13.2",
+]
+
+[project.scripts]
+smart-commerce-ml = "smart_commerce_ml:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

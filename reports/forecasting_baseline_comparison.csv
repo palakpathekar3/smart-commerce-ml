@@ -1,0 +1,4 @@
+model,MAE,RMSE,R2
+Random Forest,82.8118,218.7647,0.1084
+Lag-7 Baseline,98.9536,286.3176,-0.5273
+Lag-1 Baseline,112.8657,309.9163,-0.7894
