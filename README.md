@@ -59,13 +59,54 @@ Collaborative filtering outperformed the popularity baseline on all three report
 
 ## Demand Forecasting Evaluation
 
+The demand forecasting task predicts next-day product-level demand using historical
+sales and lag-based features. The initial model comparison used a chronological
+80/20 date split.
+
 | Model | MAE | RMSE | R2 |
 |---|---:|---:|---:|
 | Linear Regression | 84.73 | 237.85 | -0.0539 |
 | Random Forest | 82.81 | 218.76 | 0.1084 |
 | XGBoost | 83.92 | 223.59 | 0.0686 |
 
-Random Forest achieved the lowest MAE. Forecasting performance remains modest.
+Random Forest achieved the lowest MAE among the three machine learning models.
+Its R2 score is relatively low, so forecasting performance remains modest.
+
+### Intermittent Demand Baselines
+
+Rolling Croston and the Syntetos-Boylan Approximation (SBA) were evaluated
+against Random Forest. Smoothing parameters were selected using a validation
+period from 2011-08-06 to 2011-09-30:
+
+- Croston: alpha = 0.1, selected by validation MAE.
+- SBA: alpha = 0.2, selected by validation MAE.
+
+Final holdout evaluation covers 2011-10-01 to 2011-12-09.
+
+| Model | MAE | RMSE | WAPE |
+|---|---:|---:|---:|
+| Random Forest | 82.81 | 218.76 | 94.03% |
+| Croston (alpha=0.1) | 87.15 | 223.44 | 98.95% |
+| SBA (alpha=0.2) | 87.79 | 229.44 | 99.69% |
+
+Random Forest achieved the best aggregate holdout metrics. SBA performed
+better than Croston on the validation period, but that improvement did not
+carry over to the final holdout.
+
+At product level, SBA achieved the lowest MAE for 9 of the 20 products,
+while Random Forest achieved the lowest MAE for the other 11. These results
+are exploratory and do not establish a general model-selection rule.
+
+### Forecast Error Analysis
+
+The final holdout contains 1,400 daily observations across 20 products.
+Overall Random Forest WAPE was 94.03%. Error analysis showed different
+patterns across demand levels: the model tended to overpredict normal-demand
+observations and underpredict high and extreme demand observations.
+
+Evaluation uses rolling one-day-ahead predictions: each forecast uses
+previously observed actual demand, including actual observations from earlier
+test days. This is not a recursive multi-day forecasting evaluation.
 
 ## Semantic Product Search
 
@@ -142,7 +183,7 @@ Run the automated test suite:
 uv run pytest -v
 ```
 
-Latest recorded result: 11 tests passed.
+Latest recorded result: 19 tests passed (11 API tests and 8 forecasting tests).
 
 ## Limitations
 
@@ -157,7 +198,7 @@ Latest recorded result: 11 tests passed.
 
 - Build a Streamlit analytics dashboard.
 - Benchmark API latency and resource usage.
-- Improve forecasting validation.
+- Expand rolling-origin backtesting across multiple time windows.
 - Add semantic search relevance evaluation.
 - Explore model serving and monitoring.
 
