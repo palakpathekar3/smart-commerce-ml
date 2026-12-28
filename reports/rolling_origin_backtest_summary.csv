@@ -1,0 +1,4 @@
+model,MAE_fold_mean,MAE_fold_std,RMSE_fold_mean,RMSE_fold_std,R2_fold_mean,R2_fold_std,WAPE_pct_fold_mean,WAPE_pct_fold_std,pooled_MAE,pooled_RMSE,pooled_R2,pooled_WAPE_pct,fold_wins_by_MAE
+Linear Regression,83.1406,12.8209,205.624,65.0266,-0.1225,0.1216,101.3706,9.2475,83.1406,213.6914,-0.0738,100.5519,2
+Random Forest,83.8808,13.3747,189.8857,66.8607,0.0566,0.1048,102.1235,7.9843,83.8808,199.0801,0.068,101.4471,0
+XGBoost,84.3462,16.3842,195.0093,66.5694,0.0078,0.0385,101.9684,3.9094,84.3462,203.8966,0.0224,102.0099,3

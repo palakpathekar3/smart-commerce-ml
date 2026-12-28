@@ -108,6 +108,37 @@ Evaluation uses rolling one-day-ahead predictions: each forecast uses
 previously observed actual demand, including actual observations from earlier
 test days. This is not a recursive multi-day forecasting evaluation.
 
+### Leakage-Aware Rolling-Origin Backtesting
+
+To evaluate temporal stability, the forecasting pipeline was also tested
+using five expanding-window backtesting folds. Each fold uses 28 test days,
+with an initial training window of 206 days.
+
+The top 20 products are selected independently in each fold using only
+transactions available up to that fold's training cutoff. Lag and rolling
+features are shifted to use previously observed demand only.
+
+| Model | Pooled MAE | Pooled RMSE | Pooled R2 | Pooled WAPE |
+|---|---:|---:|---:|---:|
+| Linear Regression | 83.14 | 213.69 | -0.0738 | 100.55% |
+| Random Forest | 83.88 | 199.08 | 0.0680 | 101.45% |
+| XGBoost | 84.35 | 203.90 | 0.0224 | 102.01% |
+
+Across the five folds:
+- Linear Regression achieved the lowest mean fold MAE (83.14).
+- Random Forest achieved the lowest mean fold RMSE (189.89).
+- XGBoost achieved the lowest MAE in 3 of the 5 folds.
+- No model consistently dominated across all metrics.
+
+The pooled WAPE values above 100% indicate that the sum of absolute
+prediction errors exceeded total actual demand. This highlights the
+difficulty of forecasting intermittent and highly variable product demand.
+
+This is a rolling one-day-ahead evaluation: actual demand observed on earlier
+test days is available when constructing features for subsequent test days.
+It does not represent recursive 28-day-ahead forecasting. Product selection
+is repeated per fold to avoid using future product popularity information.
+
 ## Semantic Product Search
 
 - Embedding model: all-MiniLM-L6-v2
